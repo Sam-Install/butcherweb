@@ -51,15 +51,15 @@ const Hero = () => {
             index === current ? "opacity-100 z-10" : "opacity-0"
           }`}
         >
-          {/* Background Image */}
+          
           <div
             className="w-full h-full bg-cover bg-center scale-105 animate-[slowZoom_12s_linear_infinite]"
             style={{ backgroundImage: `url(${slide.image})` }}
           >
-            {/* 🔥 Senior Cinematic Overlay */}
+          
             <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/70 backdrop-brightness-75" />
 
-            {/* Content */}
+        
             <div className="relative z-20 flex items-center justify-center h-full px-4 text-center">
               <div className="max-w-2xl text-white space-y-6">
 
@@ -75,7 +75,7 @@ const Hero = () => {
                   {slide.description}
                 </p>
 
-                {/* Buttons */}
+                
                 <div className="flex justify-center gap-4 pt-6 flex-wrap">
 
                   <Link
@@ -100,7 +100,7 @@ const Hero = () => {
         </div>
       ))}
 
-      {/* Custom Animation */}
+      
       <style jsx>{`
         @keyframes slowZoom {
           0% { transform: scale(1.05); }

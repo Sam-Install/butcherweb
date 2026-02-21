@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 const products = [
   {
@@ -45,54 +48,77 @@ const Prods = () => {
 
   return (
     <section className="py-20 px-4 sm:px-8 md:px-16 lg:px-24 bg-white">
-      {/* Title */}
-      <div className="text-center mb-14">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+
+      
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center mb-14"
+      >
+        <motion.h1
+          animate={{ y: [0, -4, 0] }} 
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="text-2xl sm:text-3xl font-bold text-gray-900"
+        >
           Our Products
-        </h1>
+        </motion.h1>
+
         <p className="text-sm text-gray-600 mt-2">
           Fresh, hygienic, and high-quality meat ready for your kitchen.
         </p>
-      </div>
+      </motion.div>
 
-      {/* Products Grid */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <div
             key={product.id}
             className="group rounded-2xl overflow-hidden shadow-md border border-gray-100
                        transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
           >
-            {/* Image */}
-            <div className="relative w-full h-[260px] overflow-hidden">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
+            
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: index * 0.3,
+              }}
+            >
+            
+              <div className="relative w-full h-[260px] overflow-hidden">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
 
-            {/* Content */}
-            <div className="p-6 space-y-3 text-center">
-              <h2 className="text-lg font-semibold text-gray-900">
-                {product.name}
-              </h2>
+              
+              <div className="p-6 space-y-3 text-center">
+                <h2 className="text-lg font-semibold text-gray-900">
+                  {product.name}
+                </h2>
 
-              <p className="text-sm text-gray-600 leading-relaxed">
-                {product.description}
-              </p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  {product.description}
+                </p>
 
-              {/* WhatsApp Button */}
-              <a
-                href={whatsappLink}
-                target="_blank"
-                className="inline-block mt-4 px-6 py-3 rounded-full bg-red-600 text-white text-sm font-medium
-                           transition-all duration-300 hover:bg-red-700"
-              >
-                Place Order
-              </a>
-            </div>
+                
+                <motion.a
+                  href={whatsappLink}
+                  target="_blank"
+                  whileHover={{ scale: 1.05 }}
+                  className="inline-block mt-4 px-6 py-3 rounded-full bg-red-600 text-white text-sm font-medium
+                             transition-all duration-300 hover:bg-red-700"
+                >
+                  Place Order
+                </motion.a>
+              </div>
+            </motion.div>
           </div>
         ))}
       </div>
